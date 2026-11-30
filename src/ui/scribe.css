@@ -1,0 +1,174 @@
+/*
+ * OD Scribe. Colours come from core's theme variables (--fd-*), so the panel
+ * follows light and dark themes. Everything is scoped under .od-scribe-* so
+ * nothing leaks into the app.
+ */
+
+.od-scribe-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--fd-text, #e0e0e0);
+  background: var(--fd-navigator-bg, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.od-scribe-panel *,
+.od-scribe-panel *::before,
+.od-scribe-panel *::after { box-sizing: border-box; }
+
+.od-scribe-header {
+  flex-shrink: 0;
+  /* Room on the end side for core's own pop-out and close buttons. */
+  padding: 10px 64px 8px 12px;
+  border-bottom: 1px solid var(--fd-border, rgba(255, 255, 255, 0.08));
+}
+.od-scribe-title { font-size: 15px; font-weight: 600; }
+
+.od-scribe-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 16px;
+}
+
+.od-scribe-hint { margin: 0; color: var(--fd-text-muted, #9a9a9a); font-size: 12px; }
+.od-scribe-engine { margin: 0; font-size: 12px; }
+.od-scribe-file { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.od-scribe-stage { font-size: 12px; color: var(--fd-text-muted, #9a9a9a); }
+.od-scribe-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--fd-error-text, #ff6b6b);
+  overflow-wrap: anywhere;
+}
+
+/* ── Tool switch ── */
+.od-scribe-tools {
+  display: flex;
+  border: 1px solid var(--fd-border, rgba(255, 255, 255, 0.12));
+  border-radius: 6px;
+  overflow: hidden;
+}
+.od-scribe-tool {
+  flex: 1;
+  min-height: 32px;
+  font: inherit;
+  color: var(--fd-text-muted, #9a9a9a);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.od-scribe-tool + .od-scribe-tool { border-inline-start: 1px solid var(--fd-border, rgba(255, 255, 255, 0.12)); }
+.od-scribe-tool:hover:not(:disabled) { background: var(--fd-menu-hover, rgba(127, 127, 127, 0.12)); color: var(--fd-text, #e0e0e0); }
+.od-scribe-tool.active { background: var(--fd-accent, #4a9eff); color: #fff; }
+.od-scribe-tool:disabled { opacity: 0.5; cursor: default; }
+.od-scribe-tool:focus-visible { outline: 2px solid var(--fd-accent, #4a9eff); outline-offset: -2px; }
+
+/* ── Buttons ── */
+.od-scribe-button {
+  min-height: 32px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fd-text, #e0e0e0);
+  background: var(--fd-input-bg, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--fd-border, rgba(255, 255, 255, 0.12));
+  border-radius: 4px;
+  cursor: pointer;
+}
+.od-scribe-button:hover:not(:disabled) { background: var(--fd-menu-hover, rgba(127, 127, 127, 0.16)); }
+.od-scribe-button.primary { background: var(--fd-accent, #4a9eff); border-color: var(--fd-accent, #4a9eff); color: #fff; }
+.od-scribe-button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+.od-scribe-button:disabled { opacity: 0.45; cursor: default; }
+.od-scribe-button:focus-visible { outline: 2px solid var(--fd-accent, #4a9eff); outline-offset: 2px; }
+
+.od-scribe-link-button {
+  align-self: flex-start;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fd-accent, #4a9eff);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── Progress ── */
+.od-scribe-progress { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.od-scribe-progress .od-scribe-button { align-self: flex-start; }
+.od-scribe-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fd-input-bg, rgba(255, 255, 255, 0.08));
+  overflow: hidden;
+}
+.od-scribe-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--fd-accent, #4a9eff);
+  transition: width 0.2s ease;
+}
+.od-scribe-bar.indeterminate .od-scribe-bar-fill {
+  position: absolute;
+  width: 35%;
+  animation: od-scribe-slide 1.2s ease-in-out infinite;
+}
+@keyframes od-scribe-slide {
+  from { left: -35%; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .od-scribe-bar.indeterminate .od-scribe-bar-fill { animation: none; left: 0; width: 100%; opacity: 0.5; }
+}
+
+/* ── Review ── */
+.od-scribe-review { display: flex; flex-direction: column; gap: 8px; }
+.od-scribe-label { font-size: 12px; color: var(--fd-text-muted, #9a9a9a); }
+.od-scribe-text {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 8px;
+  font-family: var(--screenplay-font, 'Courier Prime', 'Courier New', monospace);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fd-text, #e0e0e0);
+  background: var(--fd-input-bg, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--fd-border, rgba(255, 255, 255, 0.12));
+  border-radius: 4px;
+}
+.od-scribe-text:focus { outline: none; border-color: var(--fd-accent, #4a9eff); }
+.od-scribe-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--fd-border, rgba(255, 255, 255, 0.12));
+  border-radius: 4px;
+}
+.od-scribe-options legend { padding: 0 4px; font-size: 12px; color: var(--fd-text-muted, #9a9a9a); }
+.od-scribe-options .od-scribe-hint { margin-inline-start: 22px; margin-bottom: 4px; }
+.od-scribe-check { display: flex; align-items: center; gap: 6px; min-height: 28px; cursor: pointer; }
+.od-scribe-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── Settings screen ── */
+.od-scribe-settings-heading {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.od-scribe-settings-heading:first-child { margin-top: 0; }
+.od-scribe-settings-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+.od-scribe-settings-pair > div { flex: 1 1 140px; min-width: 0; }
+.od-scribe-prompt { min-height: 80px; resize: vertical; font-family: inherit; }
+.od-scribe-test-error { color: var(--fd-error-text, #ff6b6b); }
